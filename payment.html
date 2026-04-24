@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFERNO PIZZA — Checkout</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== SUCCESS OVERLAY ===== -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🍕</div>
+    <div class="success-title">ORDER FIRED!</div>
+    <div class="success-sub">Your pie is in the wood-fired oven right now.</div>
+    <div class="success-order" id="successOrderNum">ORDER #INF-0000</div>
+    <div class="success-eta">Estimated delivery: 25 – 35 minutes</div>
+    <br/>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="goHome()">BACK TO HOME</button>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo">pizza craft<span>🔥</span></div>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#menu">Menu</a></li>
+    <li><a href="cart.html">Cart</a></li>
+  </ul>
+  <button class="cart-nav-btn" onclick="window.location='cart.html'">
+    🛒 CART
+    <span class="cart-count" id="cartCountNav">0</span>
+  </button>
+</nav>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <span class="section-label">— Almost There —</span>
+  <h1 class="page-hero-title">🔥 CHECKOUT</h1>
+  <p class="page-hero-sub">Fill in your details and ignite the order.</p>
+</div>
+<hr class="fire-divider" />
+
+<!-- ===== PAYMENT LAYOUT ===== -->
+<div class="payment-layout">
+
+  <!-- ===== LEFT — Form ===== -->
+  <div class="payment-form-col">
+
+    <!-- 1. Delivery Type -->
+    <div class="pay-section">
+      <div class="pay-section-title">01 — DELIVERY TYPE</div>
+      <div class="delivery-options">
+        <div class="delivery-opt selected" id="optDelivery" onclick="selectDelivery('delivery')">
+          <div class="delivery-opt-icon">🛵</div>
+          <div class="delivery-opt-label">Delivery</div>
+          <div class="delivery-opt-price">₹29.90</div>
+        </div>
+        <div class="delivery-opt" id="optPickup" onclick="selectDelivery('pickup')">
+          <div class="delivery-opt-icon">🏪</div>
+          <div class="delivery-opt-label">Pick Up</div>
+          <div class="delivery-opt-price">FREE</div>
+        </div>
+        <div class="delivery-opt" id="optExpress" onclick="selectDelivery('express')">
+          <div class="delivery-opt-icon">⚡</div>
+          <div class="delivery-opt-label">Express</div>
+          <div class="delivery-opt-price">₹59.90</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Contact & Address -->
+    <div class="pay-section" id="addressSection">
+      <div class="pay-section-title">02 — CONTACT & ADDRESS</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lname" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" placeholder="+91 (91) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="john@email.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Street Address</label>
+        <input type="text" id="address" placeholder="123 Flame Street, Apt 4B" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="city" placeholder="New York" />
+        </div>
+        <div class="form-group">
+          <label>State / ZIP</label>
+          <input type="text" id="zip" placeholder="NY 10001" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Notes (optional)</label>
+        <input type="text" id="notes" placeholder="Leave at door, ring bell…" />
+      </div>
+    </div>
+
+<!-- 3. Payment cards section-->
+    <div class="pay-section">
+      <div class="pay-section-title">03 — PAYMENT METHOD</div>
+      <div class="card-type-row">
+        <button class="card-type active" onclick="selectCard(this,'card')">VISA</button>
+        <button class="card-type" onclick="selectCard(this,'card')">MASTERCARD</button>
+        <button class="card-type" onclick="selectCard(this,'card')">AMEX</button>
+        <button class="card-type" onclick="selectCard(this,'card')">PAYPAL</button>
+        <button class="card-type" onclick="selectCard(this,'card')">APPLE PAY</button>
+        <button class="card-type" onclick="selectCard(this,'qr')">📱 UPI/QR</button>
+      </div>
+
+      <!-- Card fields -->
+      <div id="cardFields">
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" id="cardName" placeholder="JOHN DOE" style="text-transform:uppercase" />
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="cardNum" placeholder="4242  4242  4242  4242" maxlength="19" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" id="cardExp" placeholder="MM / YY" maxlength="7" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="cardCvv" placeholder="•••" maxlength="3" />
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Payment -->
+      <div id="qrFields" style="display:none;text-align:center;padding:1.5rem 0">
+        <p style="font-size:.8rem;color:rgba(255,248,240,.45);margin-bottom:1rem;letter-spacing:1px;">SCAN TO PAY VIA UPI</p>
+        <div style="background:#fff;padding:1rem;border-radius:8px;display:inline-block;margin-bottom:1rem">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=6283259071@fam&pn=PizzaCraft&cu=INR" 
+               alt="UPI QR Code" width="160" height="160" />
+        </div>
+        <p style="font-size:.85rem;color:var(--fire);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;">6283259071@fam</p>
+        <p style="font-size:.75rem;color:rgba(255,248,240,.35);margin-top:.5rem">Scan with GPay, PhonePe, or Paytm</p>
+      
+      </div>
+
+    </div>
+  <!-- ===== END LEFT ===== -->
+
+  <!-- ===== RIGHT — Order Summary ===== -->
+  <div class="pay-summary-box">
+    <div class="summary-title">ORDER SUMMARY</div>
+
+    <div class="pay-summary-items" id="paySummaryItems">
+      <!-- rendered by JS -->
+    </div>
+
+    <div class="summary-row"><span>Subtotal</span><span id="paySubtotal">₹0.00</span></div>
+    <div class="summary-row" id="payDeliveryRow"><span>Delivery</span><span id="payDeliveryFee">₹29.90</span></div>
+    <div class="summary-row"><span>Tax (8%)</span><span id="payTax">₹0.00</span></div>
+
+    <div class="pay-total-row">
+      <span>TOTAL</span>
+      <span id="payTotal" style="color:var(--fire)">₹00.0</span>
+    </div>
+
+    <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()" style="margin-top:1.2rem">PLACE ORDER 🔥</button>
+
+    <div style="margin-top:1rem;padding:1rem;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.15);border-radius:2px;font-size:.78rem;color:rgba(255,248,240,.45)">
+      🔒 Payments are encrypted &amp; secure. We never store card details.
+    </div>
+  </div>
+  <!-- ===== END RIGHT ===== -->
+
+</div>
+<!-- ===== END PAYMENT LAYOUT ===== -->
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">🔥 pizza craft</div>
+  <div class="footer-copy">© 2026 Inferno Pizza. Burn responsibly.</div>
+  <div class="footer-hours">🍕 Open daily 11AM – 11PM</div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+  // ─── Auth guard ──────────────────────────────────────────────────────────
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = 'login.html';
+  }
+console.log('Token:', token);
+  initCursor();
+  updateCartBadge();
+
+  // ─── Delivery fees ───────────────────────────────────────────────────────
+  const DELIVERY_FEES = { delivery: 2.99, pickup: 0, express: 5.99 };
+  let deliveryType = 'delivery';
+
+  function selectDelivery(type) {
+    deliveryType = type;
+    document.querySelectorAll('.delivery-opt').forEach(el => el.classList.remove('selected'));
+    document.getElementById('opt' + type.charAt(0).toUpperCase() + type.slice(1)).classList.add('selected');
+    document.getElementById('addressSection').style.display = type === 'pickup' ? 'none' : 'block';
+    updatePayTotals();
+  }
+
+  // ─── Card type ───────────────────────────────────────────────────────────
+  function selectCard(btn, type) {
+    document.querySelectorAll('.card-type').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (type === 'qr') {
+      document.getElementById('cardFields').style.display = 'none';
+      document.getElementById('qrFields').style.display = 'block';
+    } else {
+      document.getElementById('cardFields').style.display = 'block';
+      document.getElementById('qrFields').style.display = 'none';
+    }
+}
+  // ─── Card number formatting ──────────────────────────────────────────────
+  document.getElementById('cardNum').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').substring(0, 16);
+    this.value = v.replace(/(.{4})/g, '$1 ').trim();
+  });
+  document.getElementById('cardExp').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').substring(0, 4);
+    if (v.length >= 3) v = v.slice(0, 2) + ' / ' + v.slice(2);
+    this.value = v;
+  });
+
+  // ─── Render order summary ────────────────────────────────────────────────
+  function renderPaySummary() {
+    const cart = getCart();
+    const el   = document.getElementById('paySummaryItems');
+
+    if (cart.length === 0) {
+      el.innerHTML = `<p style="font-size:.82rem;color:rgba(255,248,240,.3);font-style:italic;margin-bottom:1rem">No items yet.</p>`;
+      updatePayTotals();
+      return;
+    }
+
+    el.innerHTML = cart.map(item => `
+      <div class="pay-summary-item">
+        <span class="pay-item-emoji">${item.emoji}</span>
+        <span class="pay-item-name">${item.qty}× ${item.name}</span>
+        <span class="pay-item-price">₹${(item.price * item.qty).toFixed(2)}</span>
+      </div>`).join('');
+
+    updatePayTotals();
+  }
+
+  function updatePayTotals() {
+    const sub   = getSubtotal();
+    const fee   = DELIVERY_FEES[deliveryType];
+    const tax   = sub * 0.08;
+    const total = (sub + fee + tax).toFixed(2);
+
+    document.getElementById('paySubtotal').textContent    = `₹${sub.toFixed(2)}`;
+    document.getElementById('payDeliveryFee').textContent = fee === 0 ? 'FREE' : `₹${fee.toFixed(2)}`;
+    document.getElementById('payTax').textContent         = `₹${tax.toFixed(2)}`;
+    document.getElementById('payTotal').textContent       = `₹${total}`;
+  }
+
+  // ─── Validation ──────────────────────────────────────────────────────────
+  function validateForm() {
+    const required = [
+      { id: 'fname',    label: 'First Name'    },
+      { id: 'phone',    label: 'Phone'         },
+      { id: 'email',    label: 'Email'         },
+      { id: 'cardName', label: 'Cardholder'    },
+      { id: 'cardNum',  label: 'Card Number'   },
+      { id: 'cardExp',  label: 'Expiry Date'   },
+      { id: 'cardCvv',  label: 'CVV'           },
+    ];
+    if (deliveryType !== 'pickup') {
+      required.push({ id: 'address', label: 'Address' });
+      required.push({ id: 'city',    label: 'City'    });
+    }
+    for (const f of required) {
+      const el = document.getElementById(f.id);
+      if (!el || !el.value.trim()) {
+        showToast(`⚠️ Please fill in: ${f.label}`);
+        el && el.focus();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // ─── Place order → save to MySQL ─────────────────────────────────────────
+  async function placeOrder() {
+    if (getCart().length === 0) { showToast('Your cart is empty! 🍕'); return; }
+    if (!validateForm()) return;
+
+    const btn = document.getElementById('placeOrderBtn');
+    btn.disabled  = true;
+    btn.textContent = 'PLACING ORDER…';
+
+    const sub         = getSubtotal();
+    const fee         = DELIVERY_FEES[deliveryType];
+    const tax         = sub * 0.08;
+    const total       = (sub + fee + tax).toFixed(2);
+    const orderNumber = 'INF-' + Math.floor(1000 + Math.random() * 9000);
+
+    const payload = {
+      orderNumber,
+      deliveryType,
+      firstName:  document.getElementById('fname').value.trim(),
+      lastName:   document.getElementById('lname').value.trim(),
+      phone:      document.getElementById('phone').value.trim(),
+      email:      document.getElementById('email').value.trim(),
+      address:    deliveryType !== 'pickup' ? document.getElementById('address').value.trim() : '',
+      city:       deliveryType !== 'pickup' ? document.getElementById('city').value.trim()    : '',
+      zip:        deliveryType !== 'pickup' ? document.getElementById('zip').value.trim()     : '',
+      notes:      document.getElementById('notes').value.trim(),
+      subtotal:   sub.toFixed(2),
+      deliveryFee: fee.toFixed(2),
+      tax:        tax.toFixed(2),
+      total,
+      cartItems:  getCart()
+    };
+
+    try {
+      const res = await fetch('/api/order', {
+        method:  'POST',
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById('successOrderNum').textContent = `ORDER #${orderNumber}`;
+        document.getElementById('successOverlay').classList.add('show');
+        clearCart();
+        updateCartBadge();
+      } else {
+        showToast('❌ ' + data.message);
+        btn.disabled    = false;
+        btn.textContent = 'PLACE ORDER 🔥';
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('❌ Cannot connect to server.');
+      btn.disabled    = false;
+      btn.textContent = 'PLACE ORDER 🔥';
+    }
+  }
+
+ function goHome() {
+    window.location = '../public/index.html';
+}
+  renderPaySummary();
+</script>
+</body>
+</html>

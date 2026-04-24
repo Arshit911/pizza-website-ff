@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PizzaCraft — Topping Guesser</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#09070A;--ink2:#0F0C12;
+  --gold:#C9A84C;--gold2:#E8C97A;--gold3:#8B6914;
+  --cream:#F5F0E8;--muted:#9A9080;
+  --gb:rgba(201,168,76,.06);--gbr:rgba(201,168,76,.16);
+  --fs:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;
+}
+html{cursor:none;height:100%}
+body{
+  background:var(--ink);color:var(--cream);
+  font-family:var(--fb);min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;overflow-x:hidden;
+  background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(139,26,26,.18),transparent 70%),
+                   radial-gradient(ellipse 50% 70% at 85% 60%,rgba(201,168,76,.06),transparent 60%);
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.025;pointer-events:none;z-index:0;
+}
+canvas#bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* CURSOR */
+#cur{width:10px;height:10px;border-radius:50%;background:var(--gold);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cur-r{width:32px;height:32px;border-radius:50%;border:1px solid rgba(201,168,76,.4);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* WRAPPER */
+.wrap{position:relative;z-index:1;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:32px}
+
+/* HEADER */
+.brand{font-family:var(--fs);font-size:14px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:300;display:flex;align-items:center;gap:10px;animation:up .8s .1s both}
+.brand::before,.brand::after{content:'';width:28px;height:1px;background:rgba(201,168,76,.4)}
+.main-title{font-family:var(--fs);font-size:clamp(40px,8vw,64px);font-weight:300;text-align:center;line-height:1;animation:up .8s .2s both}
+.main-title em{font-style:italic;color:var(--gold);display:block}
+.sub{color:var(--muted);font-size:14px;text-align:center;max-width:380px;line-height:1.75;font-weight:300;animation:up .8s .35s both}
+
+/* PRIZE BANNER */
+.prize{
+  width:100%;background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(139,26,26,.06));
+  border:1px solid var(--gbr);padding:16px 22px;
+  display:flex;align-items:center;gap:14px;
+  animation:up .8s .45s both;
+}
+.prize-icon{font-size:28px}
+.prize-text h4{font-family:var(--fs);font-size:18px;font-weight:400;color:var(--gold);margin-bottom:2px}
+.prize-text p{color:var(--muted);font-size:12px;font-weight:300;letter-spacing:.3px}
+
+/* GAME AREA */
+.game-area{
+  display:flex;flex-direction:column;align-items:center;gap:24px;
+  width:100%;animation:up .8s .55s both;
+}
+.pizza-container{
+  width: min(300px, 70vw);
+  height: min(300px, 70vw);
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  transition: transform 0.3s;
+}
+.pizza-container.shake {
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+  40%, 60% { transform: translate3d(8px, 0, 0); }
+}
+
+/* INPUT ROW */
+.input-row{
+  display:flex;gap:10px;align-items:center;
+}
+.guess-input{
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--gbr);
+  color:var(--cream);
+  font-family:var(--fb);
+  font-size:20px;
+  text-align:center;
+  width:80px;
+  height:48px;
+  outline:none;
+  transition:border-color 0.3s;
+}
+.guess-input:focus{border-color:var(--gold);}
+.guess-btn{
+  background:linear-gradient(135deg,var(--gold3),var(--gold));
+  color:var(--ink);
+  border:none;
+  height:48px;
+  padding:0 24px;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:700;
+  cursor:pointer;
+  font-family:var(--fb);
+  transition:all .3s;
+}
+.guess-btn:hover{box-shadow:0 8px 24px rgba(201,168,76,.35);}
+.reset-btn{
+  background:transparent;
+  border:1px solid var(--gbr);
+  color:var(--muted);
+  height:48px;
+  padding:0 16px;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.reset-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+/* FEEDBACK */
+.feedback{
+  font-family:var(--fs);
+  font-size:22px;
+  color:var(--gold);
+  min-height:30px;
+  transition:color 0.3s;
+}
+.feedback.error{color:#CC3311;}
+
+/* WON PANEL */
+.won{
+  display:none;width:100%;
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));
+  border:1px solid rgba(201,168,76,.3);
+  padding:32px 28px;text-align:center;
+  animation:up .8s .55s both;
+}
+.won.show{display:block;}
+.won-emoji{font-size:48px;margin-bottom:12px;display:block}
+.won-title{font-family:var(--fs);font-size:30px;color:var(--gold);font-weight:300;margin-bottom:6px}
+.won-sub{color:var(--muted);font-size:13px;font-weight:300;margin-bottom:14px}
+.coupon{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Courier New',monospace;font-size:22px;
+  letter-spacing:5px;color:var(--gold);font-weight:700;
+  background:rgba(201,168,76,.05);border:1px dashed rgba(201,168,76,.4);
+  padding:12px 22px;margin-bottom:14px;cursor:pointer;
+  transition:background .2s;position:relative;
+}
+.coupon:hover{background:rgba(201,168,76,.1)}
+.copy-hint{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:20px}
+.copied-msg{display:none;color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:12px}
+.copied-msg.show{display:block;animation:up .4s both}
+.cart-btn{
+  background:linear-gradient(135deg,var(--gold3),var(--gold));
+  color:var(--ink);border:none;padding:13px 36px;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;font-weight:700;
+  cursor:pointer;font-family:var(--fb);transition:all .3s;text-decoration:none;display:inline-block;
+}
+.cart-btn:hover{box-shadow:0 8px 36px rgba(201,168,76,.35)}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* CONFETTI */
+.conf-wrap{position:fixed;inset:0;pointer-events:none;z-index:9000}
+.conf{position:absolute;animation:cfall linear both}
+@keyframes cfall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div class="conf-wrap" id="cwrap"></div>
+
+<div class="wrap">
+
+  <div class="brand">PizzaCraft</div>
+  <h1 class="main-title">Topping<em>Guesser</em></h1>
+  <p class="sub">How many toppings are on this pizza? Guess correctly to claim your <strong style="color:var(--gold)">10% discount coupon</strong>.</p>
+
+  <div class="prize">
+    <div class="prize-icon">🏆</div>
+    <div class="prize-text">
+      <h4>Guess correctly → Win <strong>PIZZA10</strong></h4>
+      <p>10% off your entire order. One-time use. No expiry.</p>
+    </div>
+  </div>
+
+  <div class="game-area" id="gameArea">
+    <div class="pizza-container" id="pizzaContainer">
+      </div>
+    
+    <div class="input-row">
+      <input type="number" id="guessInput" class="guess-input" placeholder="0" min="1" max="30" />
+      <button class="guess-btn" onclick="checkGuess()">GUESS</button>
+      <button class="reset-btn" onclick="initGame()" title="New Pizza">↻</button>
+    </div>
+
+    <div class="feedback" id="feedbackText">Count the toppings...</div>
+  </div>
+
+  <div class="won" id="wonp">
+    <span class="won-emoji">🎉</span>
+    <div class="won-title">Spot On!</div>
+    <p class="won-sub">You have a great eye for pizza. Here is your 10% off coupon:</p>
+    <div class="coupon" id="dynamicCoupon" title="Click to copy">PIZZA10 <span style="font-size:14px">📋</span></div>
+    <span class="copy-hint">Click to copy code</span>
+    <div class="copied-msg" id="copiedMsg">✓ Copied to clipboard!</div>
+    <br>
+    <a href="cart.html" class="cart-btn">GO TO CART</a>
+  </div>
+
+</div>
+
+<script>
+// ── CURSOR & BG PARTICLES (Kept from original) ─────────
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('button,.guess-input,.coupon,a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='44px';curR.style.height='44px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='32px';curR.style.height='32px'});
+});
+
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight}rsz();addEventListener('resize',rsz);
+const pts=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.4+Math.random()*1.3,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,a:.07+Math.random()*.3}));
+(function frame(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(201,168,76,${p.a})`;ctx.fill()});requestAnimationFrame(frame)})();
+
+// ── NEW GAME LOGIC ──────────────────────────────────────
+let actualToppings = 0;
+let hasWon = false;
+
+function generatePizzaSVG(count) {
+  let svg = `<svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">`;
+  
+  // Base Crust (Using your exact colors!)
+  svg += `<circle cx="200" cy="200" r="195" fill="#C8860A"/>
+          <circle cx="200" cy="200" r="175" fill="#E8B84B"/>
+          <circle cx="200" cy="200" r="155" fill="#CC3311"/>
+          <circle cx="200" cy="200" r="148" fill="#F5E06E" opacity=".9"/>`;
+
+  // Randomly scatter toppings
+  for(let i = 0; i < count; i++) {
+    // Math to keep toppings inside the cheese circle
+    let angle = Math.random() * Math.PI * 2;
+    let radius = Math.sqrt(Math.random()) * 125; 
+    let x = 200 + Math.cos(angle) * radius;
+    let y = 200 + Math.sin(angle) * radius;
+    
+    // Pick a random topping type (0: Pepperoni, 1: Basil, 2: Olive)
+    let type = Math.floor(Math.random() * 3);
+
+    if(type === 0) {
+      svg += `<circle cx="${x}" cy="${y}" r="18" fill="#AA2200"/>`; // Pepperoni
+    } else if (type === 1) {
+      let rot = Math.random() * 360;
+      svg += `<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="#2D7A20" transform="rotate(${rot} ${x} ${y})"/>`; // Basil
+    } else {
+      svg += `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#111" stroke-width="5"/>`; // Olive
+    }
+  }
+  
+  // Slice lines
+  svg += `<line x1="200" y1="5" x2="200" y2="395" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+          <line x1="5" y1="200" x2="395" y2="200" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+          <line x1="55" y1="55" x2="345" y2="345" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+          <line x1="345" y1="55" x2="55" y2="345" stroke="#C8860A" stroke-width="2" opacity=".4"/>`;
+          
+  svg += `</svg>`;
+  return svg;
+}
+
+function initGame() {
+  if (hasWon) return; // Prevent resetting if they already won
+  
+  // Pick a random number of toppings between 5 and 15
+  actualToppings = Math.floor(Math.random() * 11) + 5;
+  
+  // Draw the pizza
+  document.getElementById('pizzaContainer').innerHTML = generatePizzaSVG(actualToppings);
+  
+  // Reset UI
+  document.getElementById('guessInput').value = '';
+  const fb = document.getElementById('feedbackText');
+  fb.textContent = 'Count the toppings...';
+  fb.classList.remove('error');
+}
+
+function checkGuess() {
+  if (hasWon) return;
+  
+  const input = document.getElementById('guessInput').value;
+  const guess = parseInt(input);
+  const fb = document.getElementById('feedbackText');
+  const container = document.getElementById('pizzaContainer');
+
+  if (isNaN(guess)) {
+    fb.textContent = "Please enter a number!";
+    fb.classList.add('error');
+    shakePizza();
+    return;
+  }
+
+  if (guess === actualToppings) {
+    winGame();
+  } else if (guess < actualToppings) {
+    fb.textContent = "Too low! Keep counting...";
+    fb.classList.add('error');
+    shakePizza();
+  } else {
+    fb.textContent = "Too high! Count carefully...";
+    fb.classList.add('error');
+    shakePizza();
+  }
+}
+
+function shakePizza() {
+  const container = document.getElementById('pizzaContainer');
+  container.classList.remove('shake');
+  void container.offsetWidth; // Trigger reflow
+  container.classList.add('shake');
+}
+
+function winGame() {
+  hasWon = true;
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('wonp').classList.add('show');
+  
+  // Save coupon to the browser so the cart can see it!
+  localStorage.setItem('pizzaCoupon', 'PIZZA10');
+  
+  launchConf();
+}
+
+// Allow pressing Enter to guess
+document.getElementById('guessInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        checkGuess();
+    }
+});
+
+// ── COUPON ──────────────────────────────────────────────
+function copyCoupon(){
+  navigator.clipboard.writeText('PIZZA10').then(()=>{
+    const m=document.getElementById('copiedMsg');
+    m.classList.add('show');
+    setTimeout(()=>m.classList.remove('show'),2500);
+  }).catch(()=>{
+    const el=document.createElement('textarea');
+    el.value='PIZZA10';document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);
+    const m=document.getElementById('copiedMsg');m.classList.add('show');setTimeout(()=>m.classList.remove('show'),2500);
+  });
+}
+
+// ── CONFETTI ────────────────────────────────────────────
+function launchConf(){
+  const w=document.getElementById('cwrap');w.innerHTML='';
+  const cols=['#C9A84C','#E8C97A','#8B6914','#F5F0E8','#fff','#FFD700','#C0392B'];
+  for(let i=0;i<100;i++){
+    const el=document.createElement('div');el.className='conf';
+    el.style.cssText=`left:${Math.random()*100}%;top:-8px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-duration:${1.3+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s`;
+    w.appendChild(el);
+  }
+  setTimeout(()=>w.innerHTML='',6000);
+}
+
+// ── BOOT ────────────────────────────────────────────────
+initGame();
+</script>
+</body>
+</html>

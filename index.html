@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pizza craft — Home</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo">pizza craft<span>🔥</span></div>
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#customize">Customize</a></li>
+    <li><a href="../pages/game.html" style="color: #C9A84C;">🧩 Play & Win</a></li>
+  </ul>
+  <button class="cart-nav-btn" onclick="window.location='../pages/cart.html'"
+  <span>🛒 CART</span>
+    <span class="cart-count" id="cartCountNav">0</span>
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+
+  <!-- Floating ingredients -->
+  <span class="ingredient" style="--dur:5s;--delay:0s;--tx:20px;--ty:-30px;--rot:-15deg;top:12%;left:6%">🍅</span>
+  <span class="ingredient" style="--dur:7s;--delay:1s;--tx:-14px;--ty:-22px;--rot:20deg;top:22%;right:7%">🧀</span>
+  <span class="ingredient" style="--dur:6s;--delay:2s;--tx:10px;--ty:-26px;--rot:-10deg;bottom:22%;left:9%">🌿</span>
+  <span class="ingredient" style="--dur:8s;--delay:.5s;--tx:-20px;--ty:-16px;--rot:25deg;bottom:26%;right:9%">🫒</span>
+  <span class="ingredient" style="--dur:5.5s;--delay:1.5s;--tx:14px;--ty:-20px;--rot:-20deg;top:52%;left:3%">🥓</span>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <p class="hero-eyebrow">🔥 Naples — Brooklyn — Tokyo</p>
+    <h1 class="hero-title">
+      WOOD
+      <span class="fire-word">FIRED</span>
+      PERFECTION
+    </h1>
+    <p class="hero-sub">Crafted with century-old dough recipes, imported San Marzano tomatoes, and the kind of heat that turns flour into legend.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">ORDER NOW</a>
+      <a href="#customize" class="btn-outline">BUILD YOURS</a>
+      <button class="btn-outline" onclick="window.location='../pages/cart.html'">VIEW CART</button>
+    </div>
+  </div>
+
+  <!-- Spinning Pizza -->
+  <div class="pizza-stage">
+    <div class="pizza-glow"></div>
+    <svg class="pizza-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="195" fill="#C8860A"/>
+      <circle cx="200" cy="200" r="175" fill="#E8B84B"/>
+      <circle cx="200" cy="200" r="155" fill="#CC3311"/>
+      <circle cx="200" cy="200" r="148" fill="#F5E06E" opacity=".9"/>
+      <ellipse cx="200" cy="160" rx="45" ry="30" fill="#FFF8AA" opacity=".8"/>
+      <ellipse cx="240" cy="220" rx="35" ry="25" fill="#FFF8AA" opacity=".8"/>
+      <ellipse cx="160" cy="230" rx="40" ry="28" fill="#FFF8AA" opacity=".8"/>
+      <ellipse cx="195" cy="250" rx="30" ry="22" fill="#FFF8AA" opacity=".8"/>
+      <!-- Pepperoni -->
+      <circle cx="200" cy="155" r="20" fill="#AA2200"/>
+      <circle cx="155" cy="210" r="18" fill="#AA2200"/>
+      <circle cx="245" cy="210" r="18" fill="#AA2200"/>
+      <circle cx="175" cy="255" r="16" fill="#AA2200"/>
+      <circle cx="225" cy="255" r="16" fill="#AA2200"/>
+      <circle cx="200" cy="200" r="15" fill="#AA2200"/>
+      <!-- Basil -->
+      <ellipse cx="170" cy="180" rx="12" ry="6" fill="#2D7A20" transform="rotate(-30 170 180)"/>
+      <ellipse cx="230" cy="180" rx="12" ry="6" fill="#2D7A20" transform="rotate(30 230 180)"/>
+      <ellipse cx="200" cy="230" rx="12" ry="6" fill="#2D7A20"/>
+      <!-- Crust dots -->
+      <circle cx="60"  cy="200" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="80"  cy="145" r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="120" cy="100" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="175" cy="70"  r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="230" cy="68"  r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="280" cy="88"  r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="322" cy="128" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="340" cy="178" r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="335" cy="240" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="310" cy="290" r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="268" cy="325" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="215" cy="342" r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="158" cy="338" r="4" fill="#B87200" opacity=".5"/>
+      <circle cx="110" cy="312" r="3" fill="#B87200" opacity=".5"/>
+      <circle cx="75"  cy="272" r="4" fill="#B87200" opacity=".5"/>
+      <!-- Slice lines -->
+      <line x1="200" y1="5"   x2="200" y2="395" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+      <line x1="5"   y1="200" x2="395" y2="200" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+      <line x1="55"  y1="55"  x2="345" y2="345" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+      <line x1="345" y1="55"  x2="55"  y2="345" stroke="#C8860A" stroke-width="2" opacity=".4"/>
+    </svg>
+    <div class="pizza-badge">
+      <div class="badge-inner">
+        <span style="font-size:.6rem">EST</span>
+        <span>1987</span>
+        <span style="font-size:.55rem">NAPLES</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="stats-strip">
+  <div><div class="stat-num">850°</div><div class="stat-label">Wood Fire Temp</div></div>
+  <div><div class="stat-num">48H</div><div class="stat-label">Dough Rest</div></div>
+  <div><div class="stat-num">12</div><div class="stat-label">Signature Pies</div></div>
+  <div><div class="stat-num">1M+</div><div class="stat-label">Pizzas Served</div></div>
+</div>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="section-header">
+    <span class="section-label">— Our Obsessions —</span>
+    <h2 class="section-title">THE MENU</h2>
+  </div>
+
+  <div class="menu-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="classic">Classic</button>
+    <button class="filter-btn" data-filter="signature">Signature</button>
+    <button class="filter-btn" data-filter="veggie">Veggie</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ===== CUSTOMISE ===== -->
+<section id="customize">
+  <div class="section-header">
+    <span class="section-label">— Your Rules —</span>
+    <h2 class="section-title">CUSTOMIZE YOUR PIE</h2>
+  </div>
+
+  <div class="customize-grid">
+
+    <!-- Preview -->
+    <div class="customize-preview">
+      <div class="preview-pizza" id="previewEmoji">🍕</div>
+      <div class="preview-label">YOUR CREATION</div>
+      <div class="preview-name" id="previewName">The Inferno Special</div>
+      <div class="preview-price" id="previewPrice">₹149.90</div>
+      <button class="add-custom-btn" id="addCustomBtn" onclick="addCustomPizza()">
+        ADD TO CART — <span id="previewPriceBtn">₹149.90</span>
+      </button>
+    </div>
+
+    <!-- Options -->
+    <div class="customize-options">
+
+      <div class="option-group">
+        <div class="option-title">01 — SIZE</div>
+        <div class="option-chips" id="sizeChips"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-title">02 — CRUST</div>
+        <div class="option-chips" id="crustChips"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-title">03 — SAUCE</div>
+        <div class="option-chips" id="sauceChips"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-title">04 — CHEESE</div>
+        <div class="option-chips" id="cheeseChips"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-title">05 — TOPPINGS <small style="color:rgba(255,248,240,.3);font-size:.7rem">(+$1.50 each)</small></div>
+        <div class="toppings-grid" id="toppingsGrid"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">🔥 pizza craft
+  </div>
+  <div class="footer-copy">© 2026 Inferno Pizza. Burn responsibly.</div>
+  <div class="footer-hours">🍕 Open daily 11AM – 11PM</div>
+</footer>
+
+<script src="../js/script.js"></script><script>
+  /* ---- Init shared ---- */
+  initCursor();
+  window.addEventListener('load', () => { updateCartBadge(); initReveal(); });
+
+  /* ---- Menu rendering ---- */
+  let activeFilter = 'all';
+
+  function renderMenu() {
+    const grid = document.getElementById('menuGrid');
+    const list = activeFilter === 'all' ? PIZZAS : PIZZAS.filter(p => p.cat === activeFilter);
+    grid.innerHTML = list.map(p => `
+      <div class="pizza-card">
+        <div class="card-img">
+          <span class="card-emoji">${p.emoji}</span>
+          <span class="card-badge">${p.badge}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-footer">
+            <div class="card-price">₹${p.price.toFixed(2)} <span>/ 12"</span></div>
+            <button class="add-btn" onclick="handleAddToCart(${p.id})">+</button>
+          </div>
+        </div>
+      </div>`).join('');
+    setTimeout(initReveal, 50);
+  }
+
+  function handleAddToCart(id) {
+    const pizza = PIZZAS.find(p => p.id === id);
+    addToCart(pizza);
+    showToast(`${pizza.emoji} ${pizza.name} added to cart!`);
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderMenu();
+    });
+  });
+
+  renderMenu();
+
+  /* ---- Customisation ---- */
+  let selSize = 0, selCrust = 0, selSauce = 0, selCheese = 0;
+  let selToppings = [];
+
+  function renderChips(containerId, arr, selected, onSelect) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = arr.map((item, i) => `
+      <span class="chip${i === selected ? ' selected' : ''}" onclick="${onSelect}(${i})">${typeof item === 'object' ? item.label : item}</span>
+    `).join('');
+  }
+
+  function renderToppings() {
+    const el = document.getElementById('toppingsGrid');
+    el.innerHTML = TOPPINGS.map((t, i) => `
+      <div class="topping-item${selToppings.includes(i) ? ' selected' : ''}" onclick="toggleTop(${i})">
+        <span class="topping-emoji">${t.emoji}</span>
+        <span class="topping-name">${t.name}</span>
+        <span class="topping-price">+₹${t.price.toFixed(2)}</span>
+      </div>`).join('');
+  }
+
+  function updateCustomPrice() {
+    const toppingCost = selToppings.reduce((a, i) => a + TOPPINGS[i].price, 0);
+    const total = (14.99 + SIZES[selSize].add + toppingCost).toFixed(2);
+    document.getElementById('previewPrice').textContent = `₹${total}`;
+    document.getElementById('previewPriceBtn').textContent = `₹${total}`;
+    const names = selToppings.map(i => TOPPINGS[i].name);
+    document.getElementById('previewName').textContent = names.length ? names.slice(0,3).join(', ') : 'The Inferno Special';
+    document.getElementById('previewEmoji').textContent = selToppings.length ? TOPPINGS[selToppings[0]].emoji : '🍕';
+  }
+
+  window.selectSize  = i => { selSize  = i; renderChips('sizeChips',  SIZES,   selSize,  'selectSize');  updateCustomPrice(); };
+  window.selectCrust = i => { selCrust = i; renderChips('crustChips', CRUSTS,  selCrust, 'selectCrust'); };
+  window.selectSauce = i => { selSauce = i; renderChips('sauceChips', SAUCES,  selSauce, 'selectSauce'); };
+  window.selectCheese= i => { selCheese= i; renderChips('cheeseChips',CHEESES, selCheese,'selectCheese');};
+
+  window.toggleTop = i => {
+    selToppings = selToppings.includes(i) ? selToppings.filter(x => x !== i) : [...selToppings, i];
+    renderToppings();
+    updateCustomPrice();
+  };
+
+  window.addCustomPizza = () => {
+    const toppingCost = selToppings.reduce((a, i) => a + TOPPINGS[i].price, 0);
+    const price = parseFloat((14.99 + SIZES[selSize].add + toppingCost).toFixed(2));
+    const names = selToppings.map(i => TOPPINGS[i].name);
+    addToCart({
+      id: 'custom_' + Date.now(),
+      name: 'CUSTOM PIE',
+      emoji: selToppings.length ? TOPPINGS[selToppings[0]].emoji : '🍕',
+      price,
+      size: SIZES[selSize].label,
+      custom: true,
+      desc: names.length ? names.join(', ') : 'Plain'
+    });
+    showToast('🍕 Custom pizza added to cart!');
+  };
+
+  /* Init chips */
+  renderChips('sizeChips',   SIZES,   selSize,   'selectSize');
+  renderChips('crustChips',  CRUSTS,  selCrust,  'selectCrust');
+  renderChips('sauceChips',  SAUCES,  selSauce,  'selectSauce');
+  renderChips('cheeseChips', CHEESES, selCheese, 'selectCheese');
+  renderToppings();
+
+</script>
+<script src="../js/"></script>
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

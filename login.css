@@ -1,0 +1,382 @@
+/* --- EXTERNAL RESOURCES --- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"); /* Imports Poppins font from Google */
+
+/* --- GLOBAL STYLES --- */
+* {
+  margin: 0;                                     /* Removes default browser outer spacing */
+  padding: 0;                                    /* Removes default browser inner spacing */
+  box-sizing: border-box;                        /* Includes padding/border in the element's total width */
+  font-family: "Poppins", sans-serif;            /* Sets the font for the entire project */
+  text-decoration: none;                         /* Removes underlines from all links */
+  list-style: none;                              /* Removes dots/bullets from all lists */
+}
+
+/* --- PAGE BACKGROUND --- */
+body {
+  display: flex;                                 /* Enables Flexbox layout */
+  justify-content: center;                       /* Centers content horizontally */
+  align-items: center;                           /* Centers content vertically */
+  min-height: 100vh;                             /* Makes the body cover the full screen height */
+  background-image: url(https://static.vecteezy.com/system/resources/thumbnails/033/258/454/small/pepperoni-pizza-on-a-dark-background-top-view-with-copy-space-ai-generated-photo.jpg);
+background-repeat: no-repeat; 
+      background-size: cover; 
+    background-attachment: fixed;
+      background-position: center;
+
+
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+  position: relative;                            /* Allows inner elements to be positioned relative to this */
+  width: 850px;                                  /* Fixed width of the login card */
+  height: 550px;                                 /* Fixed height of the login card */
+  background: #fff;                              /* White background color */
+  margin: 20px;                                  /* Adds space around the card on small screens */
+  border-radius: 30px;                           /* Rounds the corners of the card */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);       /* Adds a soft outer glow/shadow */
+  overflow: hidden;                              /* Hides any sliding elements that go outside the card */
+}
+
+.container h1 {
+  font-size: 36px;                               /* Sets the size of the main titles */
+  margin: 10px 0;                                /* Spacing above and below the title */
+}
+
+.container p {
+  font-size: 14.5px;                             /* Sets font size for description text */
+  margin: 15px 0;                                /* Spacing above and below the paragraph */
+}
+
+form {
+  width: 100%;                                   /* Form takes full width of its parent box */
+}
+
+/* --- FORM BOXES (LOGIN & REGISTER) --- */
+.form-box {
+  position: absolute;                            /* Positions boxes on top of each other */
+  right: 0;                                      /* Starts aligned to the right side */
+  width: 50%;                                    /* Each form takes up half the card width */
+  height: 100%;                                  /* Full height of the container */
+  background: #fff;                              /* White background for the form area */
+  display: flex;                                 /* Enables Flexbox */
+  align-items: center;                           /* Centers items vertically */
+  color: #1b0f0f;                                /* Dark brown text color */
+  text-align: center;                            /* Centers all text inside the form */
+  padding: 40px;                                 /* Inner spacing for the form content */
+  z-index: 1;                                    /* Layers the form below the sliding wood */
+  transition: 0.6s ease-in-out 1.2s, visibility 0s 1s; /* Smooth movement timing */
+}
+
+.container.active .form-box {
+  right: 50%;                                    /* Moves the form to the left when active */
+}
+
+.form-box.register {
+  visibility: hidden;                            /* Hides the register form by default */
+}
+
+.container.active .form-box.register {
+  visibility: visible;                           /* Shows register form when active class is added */
+}
+
+/* --- INPUT FIELDS --- */
+.input-box {
+  position: relative;                            /* Allows icons to be positioned inside */
+  margin: 25px 0;                                /* Space between input rows */
+}
+
+.input-box input {
+  width: 100%;                                   /* Input takes full width of the box */
+  padding: 13px 50px 13px 20px;                  /* Inner spacing (more on right for icon) */
+  background: #eee;                              /* Light grey background */
+  border-radius: 12px;                           /* Rounded input corners */
+  border: 1.5px solid transparent;               /* Hidden border by default */
+  outline: none;                                 /* Removes the default blue focus ring */
+  font-size: 16px;                               /* Text size inside input */
+  color: #333;                                   /* Input text color */
+  font-weight: 500;                              /* Medium text weight */
+  transition: 0.3s;                              /* Smooth transition for focus effect */
+}
+
+.input-box input:focus {
+  background: #fff;                              /* Turns white when clicked */
+  border-color: #ff4500;                         /* Orange border when clicked */
+}
+
+.input-box i {
+  position: absolute;                            /* Floats icon over the input */
+  right: 20px;                                   /* Positions icon on the right side */
+  top: 50%;                                      /* Centers icon vertically */
+  transform: translateY(-50%);                   /* Perfect vertical alignment */
+  font-size: 20px;                               /* Icon size */
+  color: #888;                                   /* Grey icon color */
+}
+
+.forgot-link {
+  margin: -15px 0 15px;                          /* Adjusts spacing for "Forgot Password" */
+}
+
+.forgot-link a {
+  font-size: 14.5px;                             /* Link text size */
+  color: #333;                                   /* Link color */
+}
+
+/* --- THE GLOWING BUTTONS --- */
+.btn {
+  padding: 15px 45px;                            /* Size of the button */
+  border: none;                                  /* Removes default border */
+  outline: none;                                 /* Removes focus ring */
+  color: #FFF;                                   /* White text color */
+  cursor: pointer;                               /* Changes mouse to hand icon */
+  position: relative;                            /* Base for the glow layers */
+  z-index: 0;                                    /* Initial stacking layer */
+  border-radius: 12px;                           /* Rounded button corners */
+  font-weight: 600;                              /* Bold text */
+  letter-spacing: 0.5px;                         /* Spacing between letters */
+  transition: transform 0.2s ease;               /* Smooth pop effect on hover */
+}
+
+.btn::before {
+  content: "";                                   /* Required for pseudo-elements */
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #ff0000); /* Glow colors */
+  position: absolute;                            /* Floats behind button */
+  top: -2px;                                     /* Extends slightly above */
+  left: -2px;                                    /* Extends slightly left */
+  background-size: 400%;                         /* Enlarges gradient for movement */
+  z-index: -1;                                   /* Places glow behind button */
+  width: calc(100% + 4px);                       /* Makes glow slightly wider than button */
+  height: calc(100% + 4px);                      /* Makes glow slightly taller than button */
+  filter: blur(8px);                             /* Softens the gradient into a glow */
+  animation: glowing 20s linear infinite;        /* Starts the color-shifting animation */
+  transition: opacity 0.3s ease-in-out;          /* Smoothly fades in the glow */
+  border-radius: 12px;                           /* Matches button shape */
+  opacity: 0;                                    /* Invisible until hover */
+}
+
+@keyframes glowing {
+  0% { background-position: 0 0; }               /* Start of gradient move */
+  50% { background-position: 400% 0; }           /* Middle of gradient move */
+  100% { background-position: 0 0; }             /* End of gradient move */
+}
+
+.btn:hover::before {
+  opacity: 1;                                    /* Shows glow when mouse is over */
+}
+
+.btn::after {
+  content: "";                                   /* Required for pseudo-elements */
+  z-index: -1;                                   /* Places background behind text */
+  position: absolute;                            /* Floats inside the button */
+  width: 100%;                                   /* Full width */
+  height: 100%;                                  /* Full height */
+  background-color: #333;                        /* Dark grey button background */
+  left: 0;                                       /* Aligns to left */
+  top: 0;                                        /* Aligns to top */
+  border-radius: 10px;                           /* Matches button shape */
+  transition: 0.3s;                              /* Smooth background change */
+}
+
+.btn:hover {
+  transform: translateY(-2px);                   /* Makes button "jump" up slightly */
+}
+
+/* --- TOGGLE BUTTONS (ON THE WOOD) --- */
+.toggle-panel .btn {
+  background: transparent;                       /* Transparent to show glass effect */
+  border: 2px solid rgba(255, 255, 255, 0.8);    /* White border for visibility */
+}
+
+.toggle-panel .btn::after {
+  background: rgba(255, 255, 255, 0.15);         /* Semi-transparent white inside */
+  backdrop-filter: blur(4px);                    /* Blurs background behind button */
+}
+
+.toggle-panel .btn:hover {
+  color: #222;                                   /* Changes text color to dark on hover */
+}
+
+.toggle-panel .btn:hover::after {
+  background: #fff;                              /* Fills button with white on hover */
+}
+
+/* --- SOCIAL MEDIA ICONS --- */
+.social-icons {
+  display: flex;                                 /* Horizontal icon layout */
+  justify-content: center;                       /* Centers icons */
+  margin-bottom: 10px;                           /* Spacing below icon row */
+}
+
+.social-icons a {
+  display: inline-flex;                          /* Centers icon inside the link */
+  padding: 10px;                                 /* Size of the icon box */
+  border: 1px solid #ccc;                        /* Light border around icons */
+  border-radius: 10px;                           /* Rounded icon boxes */
+  font-size: 24px;                               /* Size of the icons */
+  color: #333;                                   /* Icon color */
+  margin: 0 8px;                                 /* Space between icons */
+  transition: 0.3s;                              /* Smooth color swap on hover */
+}
+
+.social-icons a:hover {
+  background: #333;                              /* Dark background on hover */
+  color: #fff;                                   /* White icon on hover */
+}
+
+/* --- THE SLIDING ANIMATION BOX --- */
+.toggle-box {
+  position: absolute;                            /* Overlays the container */
+  width: 100%;                                   /* Full card width */
+  height: 100%;                                  /* Full card height */
+}
+
+.toggle-box::before {
+  content: "";                                   /* Required pseudo-element */
+  position: absolute;                            /* Positioned inside toggle box */
+  left: -250%;                                   /* Hidden far to the left initially */
+  width: 300%;                                   /* Large width for sliding movement */
+  height: 100%;                                  /* Full height */
+  background-image: url('https://img.freepik.com/free-photo/wooden-wall-pattern-texture_53876-30265.jpg'); /* Wood image */
+  background-repeat: no-repeat;                  /* Don't repeat image */
+  background-position: center;                   /* Center the image */
+  background-size: cover;                        /* Scale image to fit */
+  filter: brightness(0.65) contrast(1.1);        /* Darkens wood to make text readable */
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.4);   /* Inner vignette shadow */
+  border-radius: 150px;                          /* Large curve for the slide shape */
+  z-index: 2;                                    /* Above form, below text */
+  transition: left 1.8s ease-in-out;             /* Long, smooth slide timing */
+}
+
+.toggle-box::after {
+  content: "";                                   /* Required pseudo-element */
+  position: absolute;                            /* Positioned inside toggle box */
+  left: -250%;                                   /* Hidden far to the left initially */
+  width: 300%;                                   /* Large width to cover whole area */
+  height: 100%;                                  /* Full height */
+  background-image: url('https://pngimg.com/d/pizza_PNG44090.png'), url('https://pngimg.com/d/pizza_PNG44090.png'); /* Two pizzas */
+  background-repeat: no-repeat;                  /* No repeating */
+  background-position: 8% center, 92% center;    /* Positions one pizza on left, one on right */
+  background-size: 260px;                        /* Pizza size */
+  z-index: 3;                                    /* Above the wood layer */
+  transition: left 1.8s ease-in-out, background-position 1.8s ease-in-out, transform 1.8s ease-in-out; /* Animates movement & spin */
+  pointer-events: none;                          /* Prevents pizzas from blocking button clicks */
+}
+
+.container.active .toggle-box::before {
+  left: 50%;                                     /* Slides wood to the right half when active */
+}
+
+.container.active .toggle-box::after {
+  left: 50%;                                     /* Slides pizza container to the right */
+  background-position: 92% center, 8% center;    /* Swaps pizza positions (X-cross effect) */
+  transform: rotate(360deg);                     /* Spins the whole container 360 degrees */
+}
+
+/* --- TEXT PANELS ON TOP OF WOOD --- */
+.toggle-panel {
+  position: absolute;                            /* Floats on top of wood */
+  width: 50%;                                    /* Takes half the card width */
+  height: 100%;                                  /* Full card height */
+  color: #faf7f7;                                   /* White text color for readability on wood */
+  display: flex;                                 /* Flexbox enabled */
+  flex-direction: column;                        /* Elements stacked vertically */
+  justify-content: center;                       /* Centers vertically */
+  align-items: center;                           /* Centers horizontally */
+  z-index: 4;                                    /* Highest layer (above pizzas) */
+  padding: 0 40px;                               /* Horizontal padding for text */
+  text-align: center;                            /* Center text alignment */
+  transition: 0.6s ease-in-out;                   /* Panel slide timing */
+   
+}
+.toggle-panel {
+  /* existing styles... */
+  justify-content: space-evenly;   /* change from: justify-content: center */
+  gap: 10px;                       /* add this */
+  padding: 30px 40px;              /* change from: padding: 0 40px */
+}
+.toggle-panel h1 {
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);      /* Adds shadow to title for contrast */
+   text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  margin-bottom: auto;   
+}
+
+.toggle-panel.toggle-left {
+  left: 0;                                       /* Start position for left panel */
+  transition-delay: 1.2s;                        /* Delayed appearance when sliding back */
+}
+
+.container.active .toggle-panel.toggle-left {
+  left: -50%;                                    /* Slides left panel off-screen when active */
+  transition-delay: 0.6s;                        /* Fast exit delay */
+}
+
+.toggle-panel.toggle-right {
+  right: -50%;                                   /* Hidden off-screen right initially */
+  transition-delay: 0.6s;                        /* Exit delay */
+}
+
+.container.active .toggle-panel.toggle-right {
+  right: 0;                                      /* Slides right panel into view when active */
+  transition-delay: 1.2s;                        /* Wait for wood to slide before appearing */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media screen and (max-width: 650px) {
+  .container {
+    height: calc(100vh - 40px);                  /* Full height on phones minus margin */
+  }
+
+  .form-box {
+    bottom: 0;                                   /* Moves form to bottom on mobile */
+    width: 100%;                                 /* Full width on mobile */
+    height: 70%;                                 /* Form takes most of the screen */
+  }
+
+  .container.active .form-box {
+    right: 0;                                    /* Prevents horizontal movement */
+    bottom: 30%;                                 /* Moves form up when switching */
+  }
+
+  .toggle-box::before, .toggle-box::after {
+    left: 0;                                     /* No horizontal slide */
+    top: -270%;                                  /* Hidden above the screen */
+    width: 100%;                                 /* Full width */
+    height: 300%;                                /* Large height for vertical slide */
+    border-radius: 20vw;                         /* Responsive rounded corners */
+  }
+
+  .container.active .toggle-box::before {
+    left: 0;                                     /* Keeps it centered */
+    top: 70%;                                    /* Slides wood up to the top 30% */
+  }
+
+  .container.active .toggle-box::after {
+    left: 0;                                     /* Keeps it centered */
+    top: 70%;                                    /* Slides pizzas up */
+    background-position: center 95%, center 5%;  /* Swaps pizzas vertically */
+    transform: rotate(360deg);                   /* Spins pizzas */
+  }
+
+  .container.active .toggle-panel.toggle-left {
+    left: 0;                                     /* Keeps panel centered */
+    top: -30%;                                   /* Moves panel off-screen top */
+  }
+
+  .toggle-panel {
+    width: 120%;                                 /* Full width panels */
+    height: 30%;                                 /* Panels take top section */
+  }
+
+  .toggle-panel.toggle-left {
+    top: 0;                                      /* Start position at top */
+  }
+
+  .toggle-panel.toggle-right {
+    right: 0;                                    /* No right movement */
+    bottom: -30%;                                /* Hidden below screen */
+  }
+
+  .container.active .toggle-panel.toggle-right {
+    bottom: 0;                                   /* Slides panel up into view */
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PizzaCraft — Cart</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="logo">pizza craft <span>🔥</span></div>
+  <ul>
+   <li><a href="../public/index.html">Home</a></li>
+   <li><a href="../public/index.html#menu">Menu</a></li>
+   <li><a href="../public/index.html#customize">Customize</a></li>
+   <li><a href="game.html" style="color: #C9A84C;">🧩 Play & Win</a></li>
+  </ul>
+  <button class="cart-nav-btn" onclick="window.location='../pages/cart.html'">
+    🛒 CART
+    <span class="cart-count" id="cartCountNav">0</span>
+  </button>
+</nav>
+
+<div class="page-hero">
+  <span class="section-label">— Your Selections —</span>
+  <h1 class="page-hero-title">YOUR 🛒 CART</h1>
+  <p class="page-hero-sub">Review your order before heading to checkout.</p>
+</div>
+<hr class="fire-divider" />
+
+<div class="cart-layout">
+  <div class="cart-items-col" id="cartItemsCol"></div>
+
+  <div class="order-summary-box">
+    <div class="summary-title">ORDER SUMMARY</div>
+    <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₹0.00</span></div>
+    <div class="summary-row"><span>Delivery fee</span><span>₹29.90</span></div>
+    <div class="summary-row"><span>Estimated tax</span><span id="summaryTax">₹0.00</span></div>
+
+    <div class="promo-input-row">
+      <input class="promo-input" id="promoInput" type="text" placeholder="Promo code…" />
+      <button class="promo-btn" onclick="applyPromo()">APPLY</button>
+    </div>
+
+    <div class="summary-row" id="discountRow" style="display:none;color:#FFD700">
+      <span id="discountLabel">🎉 Promo</span><span id="discountAmt">−₹000.00</span>
+    </div>
+
+    <div class="summary-total">
+      <span>TOTAL</span>
+      <span id="summaryTotal">₹29.90</span>
+    </div>
+
+    <button class="checkout-cta" onclick="goCheckout()">CHECKOUT →</button>
+    <div style="text-align:center;margin-top:1.2rem">
+      <a href="../public/index.html#menu" style="color:rgba(255,248,240,0.5); text-decoration:none;">← Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">🔥 pizza craft</div>
+  <div class="footer-copy">© 2026 pizza craft. Burn responsibly.</div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+  initCursor();
+  updateCartBadge();
+
+  let discount = 0;
+
+  function renderCart() {
+    const cart = getCart();
+    const col = document.getElementById('cartItemsCol');
+    if (cart.length === 0) {
+      col.innerHTML = `<div class="cart-empty-state"><div class="big-emoji">🍕</div><p>Your cart is empty — let's fix that!</p><a href="../public/index.html#menu" class="btn-primary">Browse Menu</a></div>`;
+      updateTotals();
+      return;
+    }
+    col.innerHTML = cart.map((item, i) => `
+      <div class="cart-item-row">
+        <div class="cart-item-thumb">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">${item.size || '12"'} · ₹${item.price}</div>
+        </div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="handleQty(${i},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="handleQty(${i},1)">+</button>
+        </div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toFixed(2)}</div>
+        <button class="remove-btn" onclick="handleRemove(${i})">🗑</button>
+      </div>`).join('');
+    updateTotals();
+  }
+
+  function handleQty(i, delta) { changeQty(i, delta); renderCart(); }
+  function handleRemove(i) { removeFromCart(i); renderCart(); showToast('Item removed.'); }
+
+  function updateTotals() {
+    const sub = getSubtotal(); // Note: our script.js already applies logic if discountActive is true
+    const tax = sub * 0.80;
+    const total = (sub + 29.90 + tax).toFixed(2);
+    document.getElementById('summarySubtotal').textContent = `₹${sub.toFixed(2)}`;
+    document.getElementById('summaryTax').textContent = `₹${tax.toFixed(2)}`;
+    document.getElementById('summaryTotal').textContent = `₹${total}`;
+  }
+
+  function applyPromo() {
+    const userInput = document.getElementById('promoInput').value.trim().toUpperCase();
+    const earnedCode = localStorage.getItem('pizzaCoupon');
+
+    if (earnedCode && userInput === earnedCode) {
+      // Set the flag for getSubtotal() in script.js
+      localStorage.setItem('discountActive', 'true');
+      
+      // Update UI
+      document.getElementById('discountRow').style.display = 'flex';
+      document.getElementById('discountLabel').textContent = `🎉 Promo (${earnedCode})`;
+      
+      renderCart(); // This triggers subtotal calculation with discount
+      showToast('🎉 10% discount applied!');
+    } else {
+      showToast('Invalid promo code.');
+    }
+  }
+
+  function goCheckout() {
+    if (getCart().length === 0) { showToast('Add some pizza first! 🍕'); return; }
+    window.location = 'payment.html';
+  }
+
+  renderCart();
+</script>
+</body>
+</html>
